@@ -9,6 +9,7 @@ import AddStudentModal from './components/AddStudentModal'
 import EditStudentModal from './components/EditStudentModal'
 import DeleteConfirmModal from './components/DeleteConfirmModal'
 import { calculateDues, formatCurrency } from './utils/feeCalculations'
+import { generateStudentPdf } from './utils/generateStudentPdf'
 import { startOfMonth, parseISO, isBefore } from 'date-fns'
 
 export default function App() {
@@ -280,6 +281,7 @@ export default function App() {
               onBadgeClick={handleBadgeClick}
               onEdit={setEditTarget}
               onDelete={setDeleteTarget}
+              onGeneratePdf={generateStudentPdf}
             />
 
             {/* Mobile Cards */}
@@ -288,6 +290,7 @@ export default function App() {
               onBadgeClick={handleBadgeClick}
               onEdit={setEditTarget}
               onDelete={setDeleteTarget}
+              onGeneratePdf={generateStudentPdf}
             />
           </>
         )}

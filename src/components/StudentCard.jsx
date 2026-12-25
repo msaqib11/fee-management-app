@@ -1,9 +1,9 @@
 import { format, parseISO } from 'date-fns'
-import { CalendarDays, Banknote, TrendingDown, Pencil, Trash2 } from 'lucide-react'
+import { CalendarDays, Banknote, TrendingDown, Pencil, Trash2, Download } from 'lucide-react'
 import MonthBadge from './MonthBadge'
 import { calculateDues, formatCurrency } from '../utils/feeCalculations'
 
-export default function StudentCard({ students, onBadgeClick, onEdit, onDelete }) {
+export default function StudentCard({ students, onBadgeClick, onEdit, onDelete, onGeneratePdf }) {
   return (
     <div className="md:hidden space-y-4">
       {students.map((student) => {
@@ -36,6 +36,9 @@ export default function StudentCard({ students, onBadgeClick, onEdit, onDelete }
                 </button>
                 <button onClick={() => onDelete(student)} className="p-2 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-all" title="Delete">
                   <Trash2 className="w-3.5 h-3.5" />
+                </button>
+                <button onClick={() => onGeneratePdf(student)} className="p-2 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all" title="Generate PDF report">
+                  <Download className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>

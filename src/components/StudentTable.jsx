@@ -1,9 +1,9 @@
 import { format, parseISO } from 'date-fns'
-import { CalendarDays, Banknote, TrendingDown, Pencil, Trash2 } from 'lucide-react'
+import { CalendarDays, Banknote, TrendingDown, Pencil, Trash2, Download } from 'lucide-react'
 import MonthBadge from './MonthBadge'
 import { calculateDues, formatCurrency } from '../utils/feeCalculations'
 
-export default function StudentTable({ students, onBadgeClick, onEdit, onDelete }) {
+export default function StudentTable({ students, onBadgeClick, onEdit, onDelete, onGeneratePdf }) {
   return (
     <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-800/40 backdrop-blur-sm">
       <table className="w-full text-sm text-left">
@@ -70,6 +70,13 @@ export default function StudentTable({ students, onBadgeClick, onEdit, onDelete 
                       title="Delete student"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => onGeneratePdf(student)}
+                      className="p-2 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all"
+                      title="Generate PDF report"
+                    >
+                      <Download className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </td>
