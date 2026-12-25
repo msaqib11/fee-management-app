@@ -21,6 +21,11 @@ export default function PaymentModal({ student, month, onClose, onSuccess }) {
       return
     }
 
+    if (!paymentDate) {
+      setError('Please select a payment date.')
+      return
+    }
+
     setLoading(true)
     const { error: insertError } = await supabase.from('payments').insert({
       student_id: student.id,
@@ -104,6 +109,7 @@ export default function PaymentModal({ student, month, onClose, onSuccess }) {
               <input
                 id="payment-date"
                 type="date"
+                required
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 bg-slate-900/60 border border-slate-600/50 rounded-xl text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all"

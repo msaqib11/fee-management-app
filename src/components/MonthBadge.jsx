@@ -1,3 +1,4 @@
+import { format, parseISO } from 'date-fns'
 import { formatCurrency } from '../utils/feeCalculations'
 
 const statusStyles = {
@@ -14,6 +15,16 @@ const statusDots = {
 
 export default function MonthBadge({ month, onClick }) {
   const isClickable = !month.isBeforeAdmission
+  const paymentDateLabel = month.paymentDate
+    ? format(parseISO(month.paymentDate), 'dd MMM')
+    : null
+
+  const statusTitle = month.status === 'blue'
+    ? 'Before admission'
+    : month.status === 'green'
+      ? 'Paid'
+      : 'Unpaid/Partial'
+  const paymentDateTitle = paymentDateLabel ? ` — Paid ${format(parseISO(month.paymentDate), 'dd MMM yyyy')}` : ''
 
   return (
     <button
@@ -28,7 +39,7 @@ export default function MonthBadge({ month, onClick }) {
         ${statusStyles[month.status]}
         ${isClickable ? 'cursor-pointer active:scale-95' : 'cursor-default opacity-60'}
       `}
-      title={`${month.label} — ${month.status === 'blue' ? 'Before admission' : month.status === 'green' ? 'Paid' : 'Unpaid/Partial'}`}
+      title={`${month.label} — ${statusTitle}${paymentDateTitle}`}
     >
       {/* Status dot */}
       <span className={`absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full ${statusDots[month.status]}`} />
@@ -51,6 +62,13 @@ export default function MonthBadge({ month, onClick }) {
       {/* Full payment check */}
       {month.status === 'green' && (
         <span className="mt-0.5 text-[0.6rem]">✓</span>
+      )}
+
+      {/* Visible date text under payment status */}
+      {month.status !== 'blue' && paymentDateLabel && (
+        <span className="mt-1 text-[0.55rem] opacity-70">
+          {paymentDateLabel}
+        </span>
       )}
     </button>
   )

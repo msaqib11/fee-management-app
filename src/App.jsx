@@ -18,7 +18,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
   const [showAll, setShowAll] = useState(false)
-  const [showIncome, setShowIncome] = useState(true)
+  const [showIncome, setShowIncome] = useState(false)
   const [showAddModal, setShowAddModal] = useState(false)
   const [paymentTarget, setPaymentTarget] = useState(null)
   const [editTarget, setEditTarget] = useState(null)
@@ -228,19 +228,21 @@ export default function App() {
                 </div>
                 <span className="text-[0.65rem] text-slate-400 uppercase tracking-widest font-semibold">This Month Collection</span>
                 <p className="text-xl font-bold text-emerald-400 mt-1 font-mono tracking-tight">
-                  {formatCurrency(stats.thisMonthCollection)}
+                  {showIncome ? formatCurrency(stats.thisMonthCollection) : '••••••'}
                 </p>
-                <div className="mt-2 flex items-center gap-2">
-                  <div className="h-1 flex-1 bg-slate-700/30 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-emerald-500 transition-all duration-1000" 
-                      style={{ width: `${Math.min(100, (stats.thisMonthCollection / stats.totalMonthlyIncome) * 100)}%` }} 
-                    />
+                {showIncome && (
+                  <div className="mt-2 flex items-center gap-2">
+                    <div className="h-1 flex-1 bg-slate-700/30 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-emerald-500 transition-all duration-1000"
+                        style={{ width: `${Math.min(100, (stats.thisMonthCollection / stats.totalMonthlyIncome) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="text-[10px] text-slate-500 font-medium">
+                      {Math.round((stats.thisMonthCollection / stats.totalMonthlyIncome) * 100) || 0}%
+                    </span>
                   </div>
-                  <span className="text-[10px] text-slate-500 font-medium">
-                    {Math.round((stats.thisMonthCollection / stats.totalMonthlyIncome) * 100) || 0}%
-                  </span>
-                </div>
+                )}
               </div>
 
               <div className="bg-slate-800/40 border border-slate-700/30 rounded-2xl px-5 py-4 relative group overflow-hidden shadow-lg shadow-indigo-500/5">
@@ -249,11 +251,13 @@ export default function App() {
                 </div>
                 <span className="text-[0.65rem] text-indigo-400 uppercase tracking-widest font-bold">Total Balance</span>
                 <p className={`text-xl font-bold mt-1 font-mono tracking-tight ${stats.totalBalance > 0 ? 'text-red-400' : 'text-emerald-400'}`}>
-                  {formatCurrency(stats.totalBalance)}
+                  {showIncome ? formatCurrency(stats.totalBalance) : '••••••'}
                 </p>
-                <p className="text-[10px] text-slate-500 mt-1 flex items-center gap-1">
-                  Across {stats.unpaidCount} students
-                </p>
+                {showIncome && (
+                  <p className="text-[10px] text-slate-500 mt-1 flex items-center gap-1">
+                    Across {stats.unpaidCount} students
+                  </p>
+                )}
               </div>
 
               <div className="bg-slate-800/40 border border-slate-700/30 rounded-2xl px-5 py-4 relative group overflow-hidden">

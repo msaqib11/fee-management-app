@@ -20,14 +20,21 @@ export function calculateDues(admissionDate, monthlyFee, payments = []) {
   const numActiveMonths = Math.max(0, diffMonths + 1)
   const activeEndMonth = addMonths(admissionMonth, numActiveMonths - 1)
 
-  // Build a map of payments by target_month key
+  // Build payment totals and the latest payment date for each target month
   const paymentMap = {}
+  const paymentDateMap = {}
   for (const p of payments) {
     const key = p.target_month
     if (!paymentMap[key]) {
       paymentMap[key] = 0
     }
     paymentMap[key] += Number(p.amount_paid)
+
+    if (p.payment_date) {
+      if (!paymentDateMap[key] || p.payment_date > paymentDateMap[key]) {
+        paymentDateMap[key] = p.payment_date
+      }
+    }
   }
 
   // Generate months: we show from 3 months before admission to current active month
@@ -62,6 +69,7 @@ export function calculateDues(admissionDate, monthlyFee, payments = []) {
       label,
       status,
       amountPaid,
+      paymentDate: paymentDateMap[key] || null,
       fee: monthlyFee,
       isBeforeAdmission,
     })
